@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/member.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -924,11 +925,13 @@
 
 <!-- TOPBAR -->
 <div class="topbar">
+  <a href="login.html" data-login>로그인 · 회원가입</a>
+  <span class="divider">|</span>
   <a href="#">사이트맵</a>
   <span class="divider">|</span>
   <a href="#">접근성</a>
   <span class="divider">|</span>
-  <a href="#">개인정보처리방침</a>
+  <a href="privacy.html">개인정보처리방침</a>
   <span class="divider">|</span>
   <a href="#" style="color:var(--gold);font-weight:600;">수강신청 바로가기</a>
 </div>
@@ -977,10 +980,12 @@
           <a href="#">커뮤니티</a>
           <ul class="dropdown">
             <li><a href="index.html#notice">공지사항</a></li>
+            <li><a href="newsletter.html">시니어 뉴스레터</a></li>
             <li><a href="#">자료실</a></li>
             <li><a href="#">FAQ</a></li>
           </ul>
         </li>
+        <li><a href="login.html" data-login>로그인 · 회원가입</a></li>
         <li><a href="#" class="btn-apply">수강신청</a></li>
       </ul>
     </nav>
@@ -1270,6 +1275,18 @@
   </div>
 </section>
 
+<!-- 뉴스레터: 올라온 글이 있을 때만 보임 -->
+<section class="home-newsletter" id="newsletter" hidden>
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-tag">뉴스레터</span>
+      <h2>오늘의 시니어 소식</h2>
+    </div>
+    <div class="nl-grid" id="home-news"></div>
+    <p class="center"><a class="back" href="newsletter.html">뉴스레터 전체보기 →</a></p>
+  </div>
+</section>
+
 <!-- NOTICE TABLE -->
 <section class="notice-section" id="notice">
   <div class="inner">
@@ -1390,7 +1407,7 @@
   <div class="footer-bottom">
     <div>© 2026 한국시니어교육개발원. All rights reserved.<span class="fb-dup"> &nbsp;|&nbsp; 사업자등록번호 111-82-74375 &nbsp;|&nbsp; 대표 최하영</span></div>
     <div style="display:flex;gap:16px;">
-      <a href="#">개인정보처리방침</a>
+      <a href="privacy.html">개인정보처리방침</a>
       <a href="#">이용약관</a>
       <a href="#">이메일무단수집거부</a>
     </div>
@@ -1446,5 +1463,7 @@
     hdr.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
   })();
 </script>
+<script type="module" src="js/session.js"></script>
+<script type="module" src="js/home-news.js"></script>
 </body>
 </html>

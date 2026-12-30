@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시니어 뉴스레터 — 한국시니어교육개발원</title>
+  <meta name="description" content="시니어 건강, 복지, 교육, 일자리 소식을 쉽게 정리한 한국시니어교육개발원 뉴스레터" />
+  <link rel="canonical" href="https://ksedi.co.kr/newsletter.html" />
+  <link rel="icon" type="image/png" href="images/logo-emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/member.css" />
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="login.html" data-login>로그인 · 회원가입</a>
+  <span class="divider">|</span>
+  <a href="#">사이트맵</a>
+  <span class="divider">|</span>
+  <a href="#">접근성</a>
+  <span class="divider">|</span>
+  <a href="privacy.html">개인정보처리방침</a>
+  <span class="divider">|</span>
+  <a href="index.html" style="color:var(--gold);font-weight:600;">수강신청 바로가기</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><img src="images/logo-emblem.png" alt=""></div>
+      <div class="logo-text">
+        <div class="kr">한국시니어교육개발원</div>
+        <div class="en">Korea Senior Education Development Institute</div>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li>
+          <a href="about.html">기관소개</a>
+          <ul class="dropdown">
+            <li><a href="about.html#greeting">대표 인사말</a></li>
+            <li><a href="about.html#mission">설립목적 및 비전</a></li>
+            <li><a href="about.html#partners">협력기관</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="course.html">자격증 과정</a>
+          <ul class="dropdown">
+            <li><a href="course.html#boardgame">시니어보드게임전문가</a></li>
+            <li><a href="course.html#hospital">병원동행매니저</a></li>
+            <li><a href="course.html#folktale">전래동화지도사</a></li>
+            <li><a href="course.html#cognitive">인지활동지도사</a></li>
+            <li><a href="course.html#dance">실버댄스지도사</a></li>
+            <li><a href="course.html#recreation">실버레크레이션지도사</a></li>
+            <li><a href="course.html#health">통합건강지도사</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="certificate.html">자격증 발급</a>
+          <ul class="dropdown">
+            <li><a href="certificate.html#guide">발급 안내</a></li>
+            <li><a href="certificate.html#apply">발급 신청</a></li>
+            <li><a href="certificate.html#lookup">자격증 조회</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">커뮤니티</a>
+          <ul class="dropdown">
+            <li><a href="index.html#notice">공지사항</a></li>
+            <li><a href="newsletter.html">시니어 뉴스레터</a></li>
+            <li><a href="#">자료실</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </li>
+        <li><a href="login.html" data-login>로그인 · 회원가입</a></li>
+        <li><a href="#" class="btn-apply">수강신청</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">홈</a><span>›</span><span class="current">시니어 뉴스레터</span></div>
+    <h1>시니어 뉴스레터</h1>
+    <p>시니어 건강 · 복지 · 교육 소식을 쉽게 정리해 드립니다.</p>
+  </div>
+</div>
+
+<main class="page-body">
+<p id="status" class="muted center" role="status">불러오는 중입니다…</p>
+<div id="list" class="nl-grid"></div>
+<p class="center"><button type="button" id="more" class="btn-main" hidden>더 보기</button></p>
+<article id="article" class="article" hidden>
+  <time id="a-date"></time>
+  <h2 id="a-title"></h2>
+  <p id="a-summary" class="summary"></p>
+  <div id="a-body" class="nl-body"></div>
+  <div id="a-sources" class="sources"></div>
+  <p><a class="back" href="newsletter.html">← 뉴스레터 목록</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon"><img src="images/logo-emblem.png" alt=""></div>
+        <div class="logo-text">
+          <div class="kr">한국시니어교육개발원</div>
+          <div class="en">Korea Senior Education Development Institute</div>
+        </div>
+      </div>
+      <p class="footer-desc">요양원·요양보호센터부터 시니어 웰니스 기관·기업까지, 시니어 전문 강사를 양성하고 민간자격증을 발급하는 시니어 교육 전문기관입니다.</p>
+      <div class="footer-contact">
+        <div><strong>대표</strong> &nbsp; 최하영</div>
+        <div><strong>이메일</strong> &nbsp; <a href="mailto:ksenior26@naver.com" style="color:inherit">ksenior26@naver.com</a></div>
+        <div><strong>사업자등록번호</strong> &nbsp; 111-82-74375</div>
+        <div><strong>운영시간</strong> &nbsp; 평일 09:00 – 18:00</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>기관소개</h4>
+      <ul>
+        <li><a href="about.html#greeting">대표 인사말</a></li>
+        <li><a href="about.html#mission">설립목적 및 비전</a></li>
+        <li><a href="about.html#partners">협력기관</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>자격증 과정</h4>
+      <ul>
+        <li><a href="course.html#boardgame">시니어보드게임전문가</a></li>
+        <li><a href="course.html#hospital">병원동행매니저</a></li>
+        <li><a href="course.html#folktale">전래동화지도사</a></li>
+        <li><a href="course.html#cognitive">인지활동지도사</a></li>
+        <li><a href="course.html#dance">실버댄스지도사</a></li>
+        <li><a href="course.html#recreation">실버레크레이션지도사</a></li>
+        <li><a href="course.html#health">통합건강지도사</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>정보 & 지원</h4>
+      <ul>
+        <li><a href="index.html#notice">공지사항</a></li>
+        <li><a href="certificate.html">자격증 발급</a></li>
+        <li><a href="#">취업 연계</a></li>
+        <li><a href="#">자료실</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 한국시니어교육개발원. All rights reserved.<span class="fb-dup"> &nbsp;|&nbsp; 사업자등록번호 111-82-74375 &nbsp;|&nbsp; 대표 최하영</span></div>
+    <div style="display:flex;gap:16px;">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="#">이용약관</a>
+      <a href="#">이메일무단수집거부</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header shadow
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 10
+      ? '0 4px 20px rgba(0,0,0,.12)'
+      : '0 2px 12px rgba(0,0,0,.08)';
+  });
+
+  // 모바일 메뉴 열고 닫기
+  (() => {
+    const hdr = document.querySelector('header');
+    const btn = hdr.querySelector('.menu-toggle');
+    const setOpen = open => {
+      hdr.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+    btn.addEventListener('click', () => setOpen(!hdr.classList.contains('menu-open')));
+    hdr.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+</script>
+<script type="module" src="js/session.js"></script>
+<script type="module" src="js/newsletter.js"></script>
+</body>
+</html>

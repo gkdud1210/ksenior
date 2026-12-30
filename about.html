@@ -735,11 +735,13 @@
 
 <!-- TOPBAR -->
 <div class="topbar">
+  <a href="login.html" data-login>로그인 · 회원가입</a>
+  <span class="divider">|</span>
   <a href="#">사이트맵</a>
   <span class="divider">|</span>
   <a href="#">접근성</a>
   <span class="divider">|</span>
-  <a href="#">개인정보처리방침</a>
+  <a href="privacy.html">개인정보처리방침</a>
   <span class="divider">|</span>
   <a href="index.html" style="color:var(--gold);font-weight:600;">수강신청 바로가기</a>
 </div>
@@ -788,10 +790,12 @@
           <a href="#">커뮤니티</a>
           <ul class="dropdown">
             <li><a href="index.html#notice">공지사항</a></li>
+            <li><a href="newsletter.html">시니어 뉴스레터</a></li>
             <li><a href="#">자료실</a></li>
             <li><a href="#">FAQ</a></li>
           </ul>
         </li>
+        <li><a href="login.html" data-login>로그인 · 회원가입</a></li>
         <li><a href="#" class="btn-apply">수강신청</a></li>
       </ul>
     </nav>
@@ -1048,7 +1052,7 @@
   <div class="footer-bottom">
     <div>© 2026 한국시니어교육개발원. All rights reserved.<span class="fb-dup"> &nbsp;|&nbsp; 사업자등록번호 111-82-74375 &nbsp;|&nbsp; 대표 최하영</span></div>
     <div style="display:flex;gap:16px;">
-      <a href="#">개인정보처리방침</a>
+      <a href="privacy.html">개인정보처리방침</a>
       <a href="#">이용약관</a>
       <a href="#">이메일무단수집거부</a>
     </div>
@@ -1091,5 +1095,6 @@
     hdr.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
   })();
 </script>
+<script type="module" src="js/session.js"></script>
 </body>
 </html>

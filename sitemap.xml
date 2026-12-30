@@ -4,4 +4,6 @@
   <url><loc>https://ksedi.co.kr/about.html</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ksedi.co.kr/course.html</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ksedi.co.kr/certificate.html</loc><lastmod>2026-11-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ksedi.co.kr/newsletter.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ksedi.co.kr/privacy.html</loc><priority>0.3</priority></url>
 </urlset>

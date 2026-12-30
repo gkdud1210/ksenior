@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) { return request.auth != null && request.auth.uid == uid; }
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function validMember(d) {
+      return d.keys().hasOnly(['name', 'email', 'phone', 'agreedAt', 'createdAt'])
+        && d.keys().hasAll(['name', 'email', 'phone', 'agreedAt', 'createdAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && d.phone is string && d.phone.matches('^01[0-9]{8,9}$');
+    }
+
+    // 관리자 명단은 Firebase 콘솔에서만 바꿀 수 있습니다.
+    match /admins/{uid} {
+      allow get: if own(uid);
+      allow write: if false;
+    }
+    // 회원 정보: 본인과 관리자만 볼 수 있습니다.
+    match /members/{uid} {
+      allow get: if own(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if own(uid) && validMember(request.resource.data)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.agreedAt == request.time;
+      allow update: if own(uid) && validMember(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone']);
+      allow delete: if own(uid) || isAdmin();
+    }
+    // 공개된 뉴스레터: 누구나 읽고, 관리자만 씁니다.
+    match /newsletters/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // 뉴스레터 초안: 관리자만 봅니다.
+    match /drafts/{id} {
+      allow read, write: if isAdmin();
+    }
+    // 디지털학습 앱: 수강생은 자기 학습 기록만 읽고 씁니다.
+    match /users/{uid} {
+      allow read, write: if own(uid);
+    }
+  }
+}
