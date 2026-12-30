@@ -976,11 +976,11 @@
             <li><a href="certificate.html#lookup">자격증 조회</a></li>
           </ul>
         </li>
+        <li><a href="newsletter.html">뉴스레터</a></li>
         <li>
           <a href="#">커뮤니티</a>
           <ul class="dropdown">
             <li><a href="index.html#notice">공지사항</a></li>
-            <li><a href="newsletter.html">시니어 뉴스레터</a></li>
             <li><a href="#">자료실</a></li>
             <li><a href="#">FAQ</a></li>
           </ul>
@@ -992,6 +992,9 @@
     <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
+
+<!-- 새 소식 띠: 최신 뉴스레터가 자동으로 표시됨 -->
+<a class="news-bar" id="news-bar" hidden><strong id="news-bar-label"></strong><span id="news-bar-title"></span><em>읽어보기 →</em></a>
 
 <!-- HERO -->
 <section class="hero">
@@ -1059,6 +1062,18 @@
     </a>
   </div>
 </div>
+
+<!-- 뉴스레터: 올라온 글이 있을 때만 보임 -->
+<section class="home-newsletter" id="newsletter" hidden>
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-tag">뉴스레터</span>
+      <h2>시니어 새 소식</h2>
+    </div>
+    <div class="nl-grid" id="home-news"></div>
+    <p class="center"><a class="back" href="newsletter.html">뉴스레터 전체보기 →</a></p>
+  </div>
+</section>
 
 <!-- PROGRAMS -->
 <section class="programs" id="programs">
@@ -1272,18 +1287,6 @@
         <div class="news-empty">등록된 공지사항이 없습니다.</div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 뉴스레터: 올라온 글이 있을 때만 보임 -->
-<section class="home-newsletter" id="newsletter" hidden>
-  <div class="inner">
-    <div class="section-header">
-      <span class="section-tag">뉴스레터</span>
-      <h2>오늘의 시니어 소식</h2>
-    </div>
-    <div class="nl-grid" id="home-news"></div>
-    <p class="center"><a class="back" href="newsletter.html">뉴스레터 전체보기 →</a></p>
   </div>
 </section>
 

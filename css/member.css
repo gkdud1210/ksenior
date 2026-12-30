@@ -71,3 +71,12 @@ button:disabled { opacity: .55; cursor: default; }
 .members :is(th, td) { padding: 12px; border-bottom: 1px solid #E0E5EE; text-align: left; white-space: nowrap; }
 @media (max-width: 900px) { .edit-grid, .two { grid-template-columns: 1fr; } }
 @media (max-width: 768px) { .page-body { padding: 40px 20px; } .home-newsletter { padding: 48px 20px; } .panel { padding: 26px 20px; } }
+
+/* 첫 화면 새 소식 띠 */
+.news-bar { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; padding: 10px 24px; background: #F5C02A; color: #002460; font-size: 17px; line-height: 1.45; }
+.news-bar strong { flex-shrink: 0; padding: 2px 12px; border-radius: 999px; background: #002460; color: #fff; font-size: 14px; }
+.news-bar span { font-weight: 600; }
+.news-bar em { flex-shrink: 0; font-style: normal; font-size: 15px; text-decoration: underline; }
+.news-bar:hover span { text-decoration: underline; }
+.badge-new { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: #b3261e; color: #fff; font-size: 12px; font-weight: 700; }
+@media (max-width: 768px) { .news-bar { justify-content: flex-start; padding: 10px 20px; font-size: 16px; } .news-bar em { display: none; } }

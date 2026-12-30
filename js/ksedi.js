@@ -85,8 +85,11 @@ export function renderSources(box, sources) {
   box.append(el('h3', { textContent: '참고한 자료' }), el('ul', {}, ...items.map(s =>
     el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener', textContent: s.title || s.url })))));
 }
+// 오늘 날짜(한국 시간)와 같은 글에 '오늘' 표시를 붙입니다.
+export const isToday = id => id === new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 export const newsCard = n => el('a', { className: 'nl-card', href: 'newsletter.html?id=' + encodeURIComponent(n.id) },
-  el('time', { textContent: showDate(n.id) }), el('h3', { textContent: n.title }), el('p', { textContent: n.summary }));
+  el('time', { textContent: showDate(n.id) }), ...(isToday(n.id) ? [el('span', { className: 'badge-new', textContent: '오늘' })] : []),
+  el('h3', { textContent: n.title }), el('p', { textContent: n.summary }));
 export async function latestNews(count, after) {
   const parts = [F.orderBy('date', 'desc'), ...(after ? [F.startAfter(after)] : []), F.limit(count)];
   const snap = await F.getDocs(F.query(F.collection(db, 'newsletters'), ...parts));
